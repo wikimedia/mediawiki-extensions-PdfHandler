@@ -93,13 +93,13 @@ class PdfHandlerTest extends MediaWikiIntegrationTestCase {
 		] );
 
 		$handler = new PdfHandler();
-		$this->assertSame( 2, $handler->pageCount( $file ) );
+		$this->assertSame( 2, $handler->getPageCount( $file ) );
 		$this->assertSame( [ 'width' => 72, 'height' => 144 ], $handler->getPageDimensions( $file, 1 ) );
 		$this->assertSame( [ 'width' => 144, 'height' => 72 ], $handler->getPageDimensions( $file, 2 ) );
 	}
 
 	public function testPageCountReturnsFalseWithoutMetadata() {
-		$this->assertFalse( ( new PdfHandler() )->pageCount( $this->getFileWithMetadata( [] ) ) );
+		$this->assertFalse( ( new PdfHandler() )->getPageCount( $this->getFileWithMetadata( [] ) ) );
 	}
 
 	public function testFormatMetadataReturnsFalseWhenEmpty() {

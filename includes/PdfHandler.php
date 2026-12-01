@@ -23,6 +23,7 @@ namespace MediaWiki\Extension\PdfHandler;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\FileRepo\File\File;
+use MediaWiki\FileRepo\File\FileMetadataSource;
 use MediaWiki\FileRepo\File\LocalFile;
 use MediaWiki\Media\ImageHandler;
 use MediaWiki\Media\MediaHandlerState;
@@ -170,7 +171,7 @@ class PdfHandler extends ImageHandler {
 		$height = (int)$params['height'];
 		$page = (int)$params['page'];
 
-		if ( $page > $this->pageCount( $image ) ) {
+		if ( $page > $this->getPageCount( $image ) ) {
 			return $this->doThumbError( $width, $height, 'pdf_page_error' );
 		}
 
@@ -405,10 +406,15 @@ class PdfHandler extends ImageHandler {
 	}
 
 	/** @inheritDoc */
-	public function pageCount( File $file ) {
+	public function getPageCount( FileMetadataSource $file ) {
 		$info = $this->getDimensionInfo( $file );
 
 		return $info ? $info['pageCount'] : false;
+	}
+
+	/** @inheritDoc */
+	public function pageCount( File $file ) {
+		return $this->getPageCount( $file );
 	}
 
 	/**
@@ -429,10 +435,10 @@ class PdfHandler extends ImageHandler {
 	}
 
 	/**
-	 * @param File $file
+	 * @param FileMetadataSource $file
 	 * @return array{pageCount: int, dimensionsByPage: array<int,array{width: int, height: int}>}|false
 	 */
-	protected function getDimensionInfo( File $file ) {
+	protected function getDimensionInfo( FileMetadataSource $file ) {
 		$info = $file->getHandlerState( self::STATE_DIMENSION_INFO );
 		if ( !$info ) {
 			$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
