@@ -1,9 +1,19 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"pdf-desc": "تصویر موڈ وچ PDF فائلاں ݙیکھݨ دا ہینڈلر",
+	"pdf-file-page-warning": "PDF ہک پیچیدہ شکل ہے جیہڑی کجھ صورتاں وچ تہاݙی نجی معلومات دا کچھ حصہ ظاہر کر سڳدی ہے۔ یقینی بݨاؤ جو تساں اپݨے PDF ویور کوں محفوظ طریقے نال ترتیب ݙتا ہے۔",
+	"pdf-file-page-warning-header": "رازداری غور",
+	"pdf-file-page-warning-footer": "اے مسئلہ ایں خاص فائل نال مخصوص نئیں، بلکہ PDF شکل نال عام مسئلہ ہے۔",
+	"pdf-file-page-warning-info": "ایں مسئلے بارے ودھ ڄاݨو۔",
+	"pdf_no_metadata": "PDF توں میٹا ڈیٹا نئیں گھن سڳدے۔",
+	"pdf_page_error": "صفحہ نمبر حد وچ نئیں۔",
+	"exif-pdf-producer": "تبدیلی پروگرام",
+	"exif-pdf-version": "PDF شکل دا نسخہ",
 	"exif-pdf-encrypted": "خفیہ",
 	"exif-pdf-pagesize": "ورقے دا سائز"
 }
