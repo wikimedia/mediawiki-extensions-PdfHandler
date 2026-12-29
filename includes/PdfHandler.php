@@ -442,32 +442,34 @@ class PdfHandler extends ImageHandler {
 		$info = $file->getHandlerState( self::STATE_DIMENSION_INFO );
 		if ( !$info ) {
 			$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
-			$info = $cache->getWithSetCallback(
-				$cache->makeKey( self::DIMENSIONS_CACHE_KEY, $file->getSha1() ),
-				$cache::TTL_MONTH,
-				static function () use ( $file ) {
-					$data = $file->getMetadataItems( PdfImage::ITEMS_FOR_PAGE_SIZE );
-					// Pages (uppercase P) is the integer count of number of pages
-					// pages (lowercase p) is an array of size info per page
-					if (
-						!$data ||
-						!isset( $data['Pages'] ) ||
-						// The pages list is stored separately in external storage.
-						// Be sure not to cache any transient failures retrieving them.
-						( !isset( $data['pages'] ) && !isset( $data['Page size'] ) )
-					) {
-						return false;
-					}
-
-					$dimsByPage = [];
-					$count = intval( $data['Pages'] );
-					for ( $i = 1; $i <= $count; $i++ ) {
-						$dimsByPage[$i] = PdfImage::getPageSize( $data, $i );
-					}
-
-					return [ 'pageCount' => $count, 'dimensionsByPage' => $dimsByPage ];
+			$callback = static function () use ( $file ) {
+				$data = $file->getMetadataItems( PdfImage::ITEMS_FOR_PAGE_SIZE );
+				// Pages (uppercase P) is the integer count of number of pages
+				// pages (lowercase p) is an array of size info per page
+				if (
+					!$data ||
+					!isset( $data['Pages'] ) ||
+					// The pages list is stored separately in external storage.
+					// Be sure not to cache any transient failures retrieving them.
+					( !isset( $data['pages'] ) && !isset( $data['Page size'] ) )
+				) {
+					return false;
 				}
-			);
+
+				$dimsByPage = [];
+				$count = intval( $data['Pages'] );
+				for ( $i = 1; $i <= $count; $i++ ) {
+					$dimsByPage[$i] = PdfImage::getPageSize( $data, $i );
+				}
+
+				return [ 'pageCount' => $count, 'dimensionsByPage' => $dimsByPage ];
+			};
+
+			$info = $cache->buildGetWithSetCallback()
+				->key( self::DIMENSIONS_CACHE_KEY, $file->getSha1() )
+				->keepForAMonth()
+				->callback( $callback )
+				->fetch();
 		}
 		$file->setHandlerState( self::STATE_DIMENSION_INFO, $info );
 		return $info;
